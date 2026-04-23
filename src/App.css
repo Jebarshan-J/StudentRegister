@@ -1,4 +1,4 @@
-.App {
+/* .App {
   text-align: center;
 }
 
@@ -35,4 +35,47 @@
   to {
     transform: rotate(360deg);
   }
+} */
+.inputfield{
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 30px;
+}
+/* img{
+  border-radius: 50%;
+
+} */
+.nav{
+  display: flex;
+  justify-content: space-around;
+  gap: 50px;
+  align-items: center;
+  height: 50px;
+  position: sticky;
+  padding: 20px;
+  background: linear-gradient(135deg, #00C9FF, #92FE9D);
+  /* background: rgb(84, 168, 247); */
+  color: white;
+
+}
+.deletebutton{
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+h3:hover{
+  color: black;
+}
+.updatebutton{
+  background-color: green;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
 }
