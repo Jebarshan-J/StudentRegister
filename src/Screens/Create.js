@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { useState } from "react";
 import { supabase } from "../config/supabase";
 import { useNavigate } from "react-router-dom";
@@ -72,6 +71,6 @@ export default function Create() {
                 </table>
             </form>
         </div>
-        {/* <Link to="/"><button>Back</button></Link> */}
+      
     </>
 }

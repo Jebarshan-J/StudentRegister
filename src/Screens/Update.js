@@ -33,7 +33,7 @@ export default function Update() {
 
     const handleupdate = async (e) => {
         e.preventDefault();
-        const { data, error } = await supabase
+        const { error } = await supabase
             .from('student_detail')
             .update({ Name: name, Department: department, CGPA: cgpa })
             .eq('id', id)

@@ -1,4 +1,3 @@
-import { Typography } from '@mui/material';
 import { useState, useEffect } from 'react';
 import { supabase } from '../config/supabase';
 import Navi from '../Components/Navi';
@@ -30,7 +29,7 @@ export default function Home() {
 
     const deletedata =(id)=>{
         const fetchdelete = async()=>{
-            const {data,error} = await supabase
+            const {error} = await supabase
             .from('student_detail')
             .delete()
             .eq('id',id)
