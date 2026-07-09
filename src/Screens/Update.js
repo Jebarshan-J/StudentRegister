@@ -46,9 +46,14 @@ export default function Update() {
     }
     return <>
         <Navi />
+        {updateerror && (
+            <p style={{ color: "red", textAlign: "center" }}>
+                {updateerror}
+            </p>
+        )}
         <div>
-              <form onSubmit={handleupdate} className="inputfield">
-                <table  cellPadding={10}>
+            <form onSubmit={handleupdate} className="inputfield">
+                <table cellPadding={10}>
                     <tbody>
                         <tr>
                             <td>Name:</td>
@@ -73,7 +78,7 @@ export default function Update() {
 
                         <tr>
                             <td colSpan="2" style={{ textAlign: "center" }}>
-                                <button style={{ background: "linear-gradient(135deg, #1FCB8F, #2DA7E0)", color: "white", border: "none", padding: "10px 20px", cursor: "pointer", borderRadius: "5px"    }} >Update</button>
+                                <button style={{ background: "linear-gradient(135deg, #1FCB8F, #2DA7E0)", color: "white", border: "none", padding: "10px 20px", cursor: "pointer", borderRadius: "5px" }} >Update</button>
                             </td>
                         </tr>
                     </tbody>

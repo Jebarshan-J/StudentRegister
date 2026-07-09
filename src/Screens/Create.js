@@ -16,7 +16,7 @@ export default function Create() {
             setinserterror("All fields are required");
             return;
         }
-        const { data, error } = await supabase
+        const { error } = await supabase
             .from('student_detail')
             .insert([
                 { Name: name, Department: department, CGPA: cgpa }
@@ -37,9 +37,14 @@ export default function Create() {
 
     return <>
         <Navi />
+        {inserterror && (
+            <p style={{ color: "red", textAlign: "center" }}>
+                {inserterror}
+            </p>
+        )}
         <div>
             <form onSubmit={handleSubmit} className="inputfield">
-                <table  cellPadding={10}>
+                <table cellPadding={10}>
                     <tbody>
                         <tr>
                             <td>Name:</td>
@@ -64,13 +69,13 @@ export default function Create() {
 
                         <tr>
                             <td colSpan="3" style={{ textAlign: "center" }}>
-                                <button type="submit" style={{ background: "linear-gradient(135deg, #1FCB8F, #2DA7E0)", color: "white", border: "none", padding: "10px 20px", cursor: "pointer", borderRadius: "5px"    }}>Submit</button>
+                                <button type="submit" style={{ background: "linear-gradient(135deg, #1FCB8F, #2DA7E0)", color: "white", border: "none", padding: "10px 20px", cursor: "pointer", borderRadius: "5px" }}>Submit</button>
                             </td>
                         </tr>
                     </tbody>
                 </table>
             </form>
         </div>
-      
+
     </>
 }

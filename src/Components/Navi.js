@@ -5,7 +5,7 @@ export default function Navi() {
 
     return <div className={"nav"}>
         <div style={{ display: "flex", gap: "30px", alignItems: "center" }}>
-            <img src="image.png" width="65" height="65"></img>
+            <img src="image.png" width="65" height="65" alt="Student Management System"></img>
             <Link to="/" style={{ textDecoration: "none", color: "white" }}>
                 <h2>Student Management System</h2>
             </Link>

@@ -27,25 +27,29 @@ export default function Home() {
 
     }, []);
 
-    const deletedata =(id)=>{
-        const fetchdelete = async()=>{
-            const {error} = await supabase
-            .from('student_detail')
-            .delete()
-            .eq('id',id)
-            if(error){
+    const deletedata = (id) => {
+        const fetchdelete = async () => {
+            const { error } = await supabase
+                .from('student_detail')
+                .delete()
+                .eq('id', id)
+            if (error) {
                 seterror("Something went wrong while deleting data");
                 console.log(error);
-            } else{
-                setstudentdata(studentdata.filter((item)=>item.id !== id));
+            } else {
+                setstudentdata(studentdata.filter((item) => item.id !== id));
             }
         }
         fetchdelete();
     }
 
     return <>
-        <Navi/>
-
+        <Navi />
+        {error && (
+            <p style={{ color: "red", textAlign: "center" }}>
+                {error}
+            </p>
+        )}
 
         <table cellPadding={10} style={{ margin: "20px auto" }}>
             <thead>
@@ -57,9 +61,9 @@ export default function Home() {
                     <th colSpan={2}>Action</th>
                 </tr>
             </thead>
-            
-                <tbody  >
-                    {studentdata.map((item) => (
+
+            <tbody  >
+                {studentdata.map((item) => (
                     <tr key={item.id}>
                         <td>{item.id}</td>
                         <td>{item.Name}</td>
@@ -68,9 +72,10 @@ export default function Home() {
                         <td ><Link to={`/${item.id}`}><button className="updatebutton">EDIT</button></Link></td>
                         <td><button onClick={() => deletedata(item.id)} className="deletebutton">X</button></td>
                     </tr>
-                    ))}
-                </tbody>
+                ))}
+            </tbody>
         </table>
+
 
 
     </>

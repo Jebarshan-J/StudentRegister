@@ -1,6 +1,4 @@
-import logo from './logo.svg';
 import './App.css';
-import { supabase } from './config/supabase';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Home from './Screens/Home';
 import Create from './Screens/Create';
